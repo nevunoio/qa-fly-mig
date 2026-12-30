@@ -1,7 +1,11 @@
 const http = require("http");
 const { Pool } = require("pg");
 const Redis = require("ioredis");
-const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+const url = new URL(process.env.DATABASE_URL);
+if (process.env.POSTGRES_HOBBY === "1" && url.searchParams.get("sslmode") === "require") {
+  url.searchParams.set("uselibpqcompat", "true");
+}
+const pool = new Pool({ connectionString: url.href });
 const redis = process.env.REDIS_URL ? new Redis(process.env.REDIS_URL) : null;
 if (redis) redis.on("error", (e) => console.error("redis", e.code || e.message));
 http.createServer(async (req, res) => {
