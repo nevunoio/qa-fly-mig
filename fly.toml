@@ -1,0 +1,13 @@
+app = "qa-fly-mig"
+primary_region = "gru"
+
+[env]
+  APP_GREETING = "ola do fly"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+
+[[http_service.checks]]
+  path = "/health"
+  interval = "15s"
